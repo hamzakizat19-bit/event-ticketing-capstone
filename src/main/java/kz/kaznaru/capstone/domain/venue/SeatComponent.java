@@ -15,6 +15,9 @@ public abstract class SeatComponent implements Serializable {
 
     private final String name;
 
+    /** The group this component belongs to; {@code null} for the root. Set only by {@link SeatGroup#add}. */
+    private SeatGroup parent;
+
     protected SeatComponent(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("name is required");
@@ -24,6 +27,23 @@ public abstract class SeatComponent implements Serializable {
 
     public String getName() {
         return name;
+    }
+
+    public Optional<SeatGroup> getParent() {
+        return Optional.ofNullable(parent);
+    }
+
+    void attachTo(SeatGroup group) {
+        this.parent = group;
+    }
+
+    /** The top of the tree this component is in (itself when it has no parent). */
+    SeatComponent root() {
+        SeatComponent node = this;
+        while (node.parent != null) {
+            node = node.parent;
+        }
+        return node;
     }
 
     public abstract int totalSeats();
