@@ -17,9 +17,11 @@ jobs:
           cache: maven
       - name: Build, test, coverage gate
         run: mvn -B verify
+      # Pattern register, reflections and release tags are M5 deliverables,
+      # so until M5 this step only reports; remove continue-on-error in M5.
       - name: Deliverables check (docs, pattern register, ADRs)
         run: bash scripts/check-deliverables.sh
-        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        continue-on-error: true
       - uses: actions/upload-artifact@v4
         with:
           name: jacoco-report

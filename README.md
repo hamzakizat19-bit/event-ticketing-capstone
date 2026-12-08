@@ -22,24 +22,35 @@
 Қажет: **JDK 17+** және **Maven 3.9+**.
 
 ```powershell
-mvn verify                                   # тесттер + ArchUnit + JaCoCo (≥60%)
-mvn -q compile exec:java                     # консоль, деректер жадта
-mvn -q compile exec:java -Dexec.args="--storage=file"   # деректер data/ қалтасында сақталады
+mvn verify                  # тесттер + ArchUnit + JaCoCo (≥60%)
+mvn -q compile exec:java    # бағдарламаны іске қосу
 ```
 
-VS Code-та F5 басып, «App (in-memory)» немесе «App (file storage)» конфигурациясын таңдаңыз.
+VS Code-та F5 басып, «App (in-memory)» конфигурациясын таңдаңыз. Кіру нүктесі: [App](src/main/java/kz/kaznaru/capstone/App.java).
 
 > Windows консолінде қазақ әріптері дұрыс көрінуі үшін алдымен `chcp 65001` орындаңыз.
 
-### Демо сценарий
+### Қазір не істейді (M2)
 
-1. `1` — іс-шаралар тізімін ашу.
-2. `2` → `1` — орындар картасын көру: `o` бос, `h` ұсталған, `x` сатылған.
-3. `3` → `1` → аты-жөні → `VIP-1-1, C-1-1` → Enter — орындарды ұстап тұру. Брондау нөмірі шығады.
-4. `4` → нөмір → `SALE10` — промокод қолдану.
-5. `5` → нөмір — төлеу.
-6. `6` → нөмір → `html` — билеттерді шығару.
-7. `7` → нөмір — бас тарту. Орындар картасы бұрынғы күйіне қайтады.
+Бағдарлама демо алаңның орындар картасын (Composite) шығарады:
+
+```text
+Алаң Almaty Arena (40/42 бос)
+  Сектор VIP (11/12 бос)
+    1: oohooo
+    2: oooooo
+  Сектор A (29/30 бос)
+    1: oooooooooo
+    2: ooooxooooo
+    3: oooooooooo
+
+Белгілер: o бос, h ұсталған, x сатылған
+```
+
+Кезеңдер бойынша қосылатындар ([docs/MILESTONES.md](docs/MILESTONES.md)):
+
+- брондау, промокод, төлем, билет және бас тарту мәзірі бар консоль — #21 (M2);
+- `--storage=file` параметрі, яғни деректерді `data/` қалтасында сақтау — #30 (M4). Оған дейін «App (file storage)» конфигурациясы да жадта жұмыс істейді.
 
 ## Архитектура
 
@@ -81,7 +92,7 @@ flowchart TB
 - `domain` ешкімге тәуелді емес.
 - Бұл ережелерді [ArchitectureTest](src/test/java/kz/kaznaru/capstone/ArchitectureTest.java) (ArchUnit) тексереді.
 - Нақты кластар тек бір жерде, [App](src/main/java/kz/kaznaru/capstone/App.java) ішінде (composition root) таңдалып, өзара байланыстырылады.
-- Деректер Repository интерфейстерінің артында сақталады. `--storage=file` параметрі in-memory репозиторийді файлдағы репозиторийге ауыстырады, ал сервистер өзгермейді.
+- Деректер Repository интерфейстерінің артында сақталады. `--storage=file` параметрі (M4, #30) in-memory репозиторийді файлдағы репозиторийге ауыстырады, ал сервистер өзгермейді.
 
 ## Үлгілер (қысқаша)
 
@@ -93,7 +104,7 @@ flowchart TB
 | Үйлесімдер | Strategy + Decorator (баға), Composite + Builder + Memento (орындар картасы), Bridge + Factory Method (билет) |
 | Қабылданбаған | Singleton, Visitor, Command |
 
-Толығырақ: [docs/PATTERN_REGISTER.md](docs/PATTERN_REGISTER.md), шешімдер: [docs/adr](docs/adr).
+Шешімдер: [docs/adr](docs/adr). Үлгілер тізілімі `docs/PATTERN_REGISTER.md` M5 кезеңінде қосылады (#32).
 
 ## Кеңейту нүктелері (Open/Closed)
 
@@ -110,10 +121,10 @@ flowchart TB
 ## Құжаттар
 
 - [docs/USER_STORIES.md](docs/USER_STORIES.md) — қабылдау критерийлері бар 10 user story
-- [docs/PATTERN_REGISTER.md](docs/PATTERN_REGISTER.md) — үлгілер тізілімі
 - [docs/adr](docs/adr) — архитектуралық шешімдер (ADR)
 - [docs/MILESTONES.md](docs/MILESTONES.md) — M1–M5 кезеңдері және GitHub жоспары
-- [docs/PRESENTATION.md](docs/PRESENTATION.md) — қорғауға арналған 8 слайд жоспары
+- `docs/PATTERN_REGISTER.md` — үлгілер тізілімі (M5, #32)
+- `docs/PRESENTATION.md` — қорғауға арналған 8 слайд жоспары (M5, #34)
 - `docs/reflection-<github-handle>.md` — әр студенттің рефлексиясы (сұрақтар: [docs/REFLECTION.md](docs/REFLECTION.md))
 
 ## Қолданылған кітапханалар
