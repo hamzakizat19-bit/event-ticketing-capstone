@@ -56,7 +56,7 @@ GitHub-та істелетіндер: private репо жасау, оқытуш�
 |---|---|---|
 | Қабылданбаған үлгілер | `docs/32-rejected-patterns` | ADR-0010, 0011, 0012 |
 | Рефлексиялар | `docs/33-reflections` | `docs/reflection-<handle>.md` (әр студент **өзі** жазады) |
-| README, презентация | `docs/34-release` | `README.md`, `docs/PRESENTATION.md` |
+| README, презентация | `docs/34-release` | `README.md`, `docs/PRESENTATION.md`; `ci.yml`-дағы deliverables қадамынан `continue-on-error` алып тастау |
 
 ## Командалар
 
